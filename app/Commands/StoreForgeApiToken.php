@@ -20,7 +20,7 @@ class StoreForgeApiToken extends Command
      *
      * @var string
      */
-    protected $description = 'Store a new API token for Laravel Forge. Required for commands that interact with Forge.';
+    protected $description = 'Save Forge API token (do this first)';
 
     /**
      * Execute the console command.

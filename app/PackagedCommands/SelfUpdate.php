@@ -24,7 +24,7 @@ class SelfUpdate extends Command
      *
      * @var string
      */
-    protected $description = 'Self-update the installed application';
+    protected $description = 'Update blacklabs to the latest version';
 
     public function handle(Build $build)
     {

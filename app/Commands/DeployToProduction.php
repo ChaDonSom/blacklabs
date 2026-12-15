@@ -26,7 +26,7 @@ class DeployToProduction extends Command
      *
      * @var string
      */
-    protected $description = 'Merge the chosen release branch into the production branch, then into dev.';
+    protected $description = 'Merge release into forge-production and dev, push; Forge then auto-deploys';
 
     /**
      * Execute the console command.

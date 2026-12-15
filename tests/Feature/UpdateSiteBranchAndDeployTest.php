@@ -85,3 +85,54 @@ it('warns if you pick production', function () {
         ->expectsOutput('You didn\'t type the name of the site correctly. Aborting.')
         ->assertExitCode(1);
 });
+
+/**
+ * I tried using Pest group, but Http didn't carry over that way. The Http calls were going through to the real Forge API.
+ */
+function fakeForgeApi(string $releaseBranchName, string $siteName = 'example.com')
+{
+    $orgId = '1';
+    $fakeServers = [
+        'data' => [
+            [
+                'id' => 123,
+                'attributes' => [
+                    'name' => 'example',
+                    'ip_address' => '12.34.56.78',
+                ],
+                'relationships' => [
+                    'tags' => [
+                        'data' => [
+                            [
+                                'id' => 7445,
+                                'name' => 'console',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ];
+    $fakeSites = [
+        'data' => [
+            [
+                'id' => 123,
+                'attributes' => [
+                    'name' => $siteName,
+                    'repository' => [
+                        'branch' => $releaseBranchName,
+                    ],
+                ],
+            ],
+        ],
+    ];
+    Http::preventStrayRequests();
+    Http::fake([
+        'forge.laravel.com/api/orgs/*/servers?*' => Http::sequence()->push($fakeServers)->whenEmpty(Http::response($fakeServers)),
+        'forge.laravel.com/api/orgs/*/servers' => Http::sequence()->push($fakeServers)->whenEmpty(Http::response($fakeServers)),
+        'forge.laravel.com/api/orgs/*/servers/123/sites' => Http::sequence()->push($fakeSites)->whenEmpty(Http::response($fakeSites)),
+        'forge.laravel.com/api/orgs/*/servers/123/sites/123*' => Http::sequence()->whenEmpty(Http::response(null, 200)),
+    ]);
+    // Store org ID for tests
+    \Illuminate\Support\Facades\Storage::put('forge-org-id.txt', $orgId);
+}

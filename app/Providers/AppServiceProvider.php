@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Services\GroupedHelpDescriber;
 use Illuminate\Support\ServiceProvider;
+use NunoMaduro\LaravelConsoleSummary\Contracts\DescriberContract;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -11,6 +13,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Bound here, not in register(), because the package registers its own describer after us
+        $this->app->singleton(DescriberContract::class, GroupedHelpDescriber::class);
+
         // Set logging path per Phar or not
         config([
             'logging.channels.single.path' => \Phar::running()

@@ -32,7 +32,7 @@ class CreateReleaseBranch extends Command
      *
      * @var string
      */
-    protected $description = 'Create a release branch from dev, pulling in the listed issues and creating a PR.';
+    protected $description = 'Create release branch from dev, merge issues, open PR';
 
     /**
      * Execute the console command.

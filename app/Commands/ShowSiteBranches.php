@@ -23,7 +23,7 @@ class ShowSiteBranches extends Command
      *
      * @var string
      */
-    protected $description = 'Shows all console sites and the branches they are on.';
+    protected $description = 'List console sites and their current branches';
 
     /**
      * Execute the console command.

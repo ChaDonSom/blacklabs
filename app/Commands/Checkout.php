@@ -27,7 +27,7 @@ class Checkout extends Command
      *
      * @var string
      */
-    protected $description = 'Checks out to the specified branch, but rolls back migrations in the current branch first if necessary, and then runs migrations in the new branch if necessary.';
+    protected $description = 'Switch branch; roll back and run migrations as needed';
 
     /**
      * Execute the console command.

@@ -19,7 +19,7 @@ class StoreForgeOrgId extends Command
      *
      * @var string
      */
-    protected $description = 'Store your Forge organization ID. Required for commands that interact with Forge.';
+    protected $description = 'Save Forge organization ID';
 
     /**
      * Execute the console command.

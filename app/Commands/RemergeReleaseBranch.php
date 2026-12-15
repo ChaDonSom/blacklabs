@@ -24,6 +24,8 @@ class RemergeReleaseBranch extends Command
                             {release-branch? : The release branch to merge new changes into}
                             ';
 
+    protected $description = 'Merge issues into a release branch, bump tag, push; Forge then auto-deploys';
+
     public function handle()
     {
         $releaseBranch = $this->argument('release-branch');

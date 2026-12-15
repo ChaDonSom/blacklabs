@@ -28,7 +28,7 @@ class RecentDiffsForFile extends Command
      *
      * @var string
      */
-    protected $description = 'Find any branches that have been recently updated with changes to a specific file.';
+    protected $description = 'Find remote branches where a file differs from yours';
 
     /**
      * Execute the console command.

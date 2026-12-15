@@ -32,7 +32,7 @@ class UpdateSiteBranchAndDeploy extends Command
      *
      * @var string
      */
-    protected $description = 'Update the chosen site\'s branch and deploy it';
+    protected $description = 'Switch a site to a branch, then deploy it';
 
     public $client = null;
 

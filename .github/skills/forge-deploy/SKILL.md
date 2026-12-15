@@ -17,7 +17,6 @@ Use this skill when working with Forge-related commands in this repo.
 
 - Show site branches: `php blacklabs show-site-branches` (uses Forge to list console-tagged sites and branches).
 - Update site branch and deploy: `php blacklabs update-site-branch-and-deploy` (prompts for site + branch, updates branch, triggers deploy).
-- Add/remove issues from site: `php blacklabs site add-issues <domain> <issueList>` (updates release branch/tag for site and deploys).
 
 ### Setup prompts to offer
 

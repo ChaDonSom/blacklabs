@@ -22,7 +22,7 @@ class ListOrgs extends Command
      *
      * @var string
      */
-    protected $description = 'List your Forge organizations. Need token first.';
+    protected $description = 'List Forge organizations and their IDs';
 
     /**
      * Execute the console command.

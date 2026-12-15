@@ -167,24 +167,6 @@ This just helps with merging in the issue branch, then incrementing the tag numb
 2. Increment the tag's deploy number (from the one found in the specified branch)
 3. Push the branch and the tags
 
-### Add or Remove Issues from Site
-
-```sh
-blacklabs site add-issues blacklabtesting.com 388,3843
-```
-
-1. It grabs the branch currently deployed to that site.
-2. It gets the tag from the `package.json` in that branch (I think; TODO: test that) and increments the `prerelease` number, for example:
-
-    ```
-    0.18.0-2
-           ^
-    ```
-
-3. It comes up with a new list of issues based on the existing list in the branch name, and the ones you listed to add or remove.
-4. It creates a new release branch, incrementing the `prerelease` number (see [Create Release Branch](#create-release-branch))
-5. It updates the given site's branch and triggers a deployment on it (see [Update Site Branch and Deploy](#update-site-branch-and-deploy))
-
 ### Checkout to a branch and handle the migrations
 
 ```sh
