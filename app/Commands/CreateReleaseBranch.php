@@ -25,7 +25,7 @@ class CreateReleaseBranch extends Command
      */
     protected $signature = 'create-release-branch
                             {level : The level of the release (major, minor, patch, prerelease) (required)}
-                            {issues : The issues to pull into the release branch (required, comma-separated)}';
+                            {issues : The issues to pull into the release branch (required, comma- or hyphen-separated)}';
 
     /**
      * The console command description.
@@ -54,7 +54,7 @@ class CreateReleaseBranch extends Command
                 $level = "pre{$level}";
             }
         }
-        $issues = $this->argument('issues');
+        $issues = str_replace('-', ',', $this->argument('issues'));
 
         $this->info('Checking out dev branch.');
         try {

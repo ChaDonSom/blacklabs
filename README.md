@@ -84,7 +84,7 @@ This path now installs the committed PHAR as the package binary while keeping th
 blacklabs create-release-branch minor 1001,1002,1003,884,732,1234
 ```
 
-This will make a release branch like `release/v0.18.1/1001-1002-1003-884-732-1234` and merge each of those issues into it.
+This will make a release branch like `release/v0.18.1/1001-1002-1003-884-732-1234` and merge each of those issues into it. Issues can also be hyphen-separated, like `1001-1002-1003`.
 
 You can also specify the version number, like `v0.18.1`, and it will use that instead of incrementing the version number.
 

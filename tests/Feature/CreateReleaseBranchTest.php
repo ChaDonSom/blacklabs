@@ -19,8 +19,8 @@ it('exits with a level but no issues', function () {
     }
 });
 
-it('works in a dummy git repo', function () {
-    $this->artisan('create-release-branch premajor 123,456')
+it('works in a dummy git repo', function (string $issues) {
+    $this->artisan("create-release-branch premajor {$issues}")
         ->expectsOutput('Checking out dev branch.')
         ->expectsOutput('Pulling latest dev branch.')
         ->expectsOutput('Creating release branch for version v2.0.0-0.')
@@ -33,7 +33,7 @@ it('works in a dummy git repo', function () {
         ->expectsOutput('Branch: release/v2.0.0-0/123-456')
         ->assertExitCode(0)
         ->run();
-})->group('dummy-git-repo');
+})->with(['123,456', '123-456'])->group('dummy-git-repo');
 
 // TODO: Can't seem to test the Laravel Prompt confirm function
 // it('asks to continue when hitting merge conflicts', function () {
